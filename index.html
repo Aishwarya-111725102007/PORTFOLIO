@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S Aishwarya | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --navy:#0f172a;
+    --blue:#2563eb;
+    --violet:#7c3aed;
+    --accent:#f59e0b;
+    --light:#f8fafc;
+    --text:#1e293b;
+    --muted:#64748b;
+}
+
+body{
+    background:var(--light);
+    color:var(--text);
+    font-family:'DM Sans', sans-serif;
+    overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav{
+    background:var(--navy);
+    padding:16px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:2px solid var(--blue);
+}
+
+.logo{
+    color:white;
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    letter-spacing:.5px;
+}
+
+.logo span{
+    color:var(--accent);
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    color:#cbd5e1;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    transition:color .2s;
+}
+
+nav ul li a:hover{
+    color:var(--accent);
+}
+
+/* ── HERO ── */
+.hero{
+    min-height:90vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#4c1d95 100%);
+    color:white;
+    padding:60px 20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(245,158,11,.08);
+    top:-100px;
+    right:-100px;
+}
+
+.hero::after{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:rgba(124,58,237,.15);
+    bottom:-60px;
+    left:-60px;
+}
+
+.hero-tag{
+    background:rgba(245,158,11,.15);
+    border:1px solid rgba(245,158,11,.4);
+    color:var(--accent);
+    padding:6px 18px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:24px;
+    animation:fadeDown .6s ease both;
+}
+
+.hero h1{
+    font-family:'Playfair Display', serif;
+    font-size:clamp(42px,8vw,75px);
+    font-weight:900;
+    line-height:1.1;
+    animation:fadeDown .6s .1s ease both;
+}
+
+.hero h1 em{
+    font-style:normal;
+    color:var(--accent);
+}
+
+.hero p{
+    font-size:18px;
+    color:#94a3b8;
+    margin-top:16px;
+    animation:fadeDown .6s .2s ease both;
+}
+
+.hero-links{
+    display:flex;
+    gap:12px;
+    margin-top:28px;
+    flex-wrap:wrap;
+    justify-content:center;
+    animation:fadeDown .6s .3s ease both;
+}
+
+.btn{
+    padding:12px 26px;
+    border-radius:6px;
+    font-weight:500;
+    cursor:pointer;
+    font-size:15px;
+    border:none;
+    transition:transform .15s, opacity .15s;
+    text-decoration:none;
+    display:inline-block;
+}
+
+.btn:hover{ transform:translateY(-2px); opacity:.9; }
+
+.btn-primary{
+    background:var(--accent);
+    color:var(--navy);
+    font-weight:700;
+}
+
+.btn-outline{
+    background:transparent;
+    color:white;
+    border:1.5px solid rgba(255,255,255,.35);
+}
+
+/* ── SECTIONS ── */
+section{
+    padding:80px 10%;
+}
+
+.section-title{
+    font-family:'Playfair Display', serif;
+    font-size:38px;
+    text-align:center;
+    margin-bottom:10px;
+    color:var(--navy);
+}
+
+.section-subtitle{
+    text-align:center;
+    color:var(--muted);
+    margin-bottom:50px;
+    font-size:15px;
+}
+
+/* ── ABOUT ── */
+#about{
+    background:white;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:start;
+    max-width:900px;
+    margin:auto;
+}
+
+.about-text p{
+    font-size:16px;
+    line-height:1.8;
+    color:#475569;
+    margin-bottom:14px;
+}
+
+.about-details{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.detail-row{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    background:var(--light);
+    padding:14px 18px;
+    border-radius:8px;
+    border-left:3px solid var(--blue);
+}
+
+.detail-icon{ font-size:18px; margin-top:1px; }
+
+.detail-label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+    color:var(--muted);
+    margin-bottom:2px;
+}
+
+.detail-value{
+    font-size:14px;
+    font-weight:500;
+    color:var(--text);
+    word-break:break-all;
+}
+
+.detail-value a{
+    color:var(--blue);
+    text-decoration:none;
+}
+
+/* ── EDUCATION ── */
+#education{
+    background:var(--light);
+}
+
+.edu-grid{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    max-width:800px;
+    margin:auto;
+}
+
+.edu-card{
+    background:white;
+    border-radius:10px;
+    padding:24px 28px;
+    box-shadow:0 2px 12px rgba(0,0,0,.06);
+    border-left:4px solid var(--blue);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.edu-card h3{
+    font-size:16px;
+    font-weight:600;
+    color:var(--navy);
+    margin-bottom:4px;
+}
+
+.edu-card p{
+    font-size:14px;
+    color:var(--muted);
+}
+
+.edu-badge{
+    background:linear-gradient(135deg,var(--blue),var(--violet));
+    color:white;
+    padding:6px 16px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    white-space:nowrap;
+}
+
+/* ── SKILLS ── */
+#skills{
+    background:white;
+}
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:16px;
+    max-width:900px;
+    margin:auto;
+}
+
+.skill-card{
+    background:var(--light);
+    padding:22px 16px;
+    text-align:center;
+    border-radius:10px;
+    border:1.5px solid #e2e8f0;
+    transition:transform .2s, border-color .2s, box-shadow .2s;
+    cursor:default;
+}
+
+.skill-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--blue);
+    box-shadow:0 8px 24px rgba(37,99,235,.12);
+}
+
+.skill-icon{ font-size:28px; margin-bottom:10px; }
+
+.skill-name{
+    font-size:14px;
+    font-weight:600;
+    color:var(--navy);
+    margin-bottom:4px;
+}
+
+.skill-level{
+    font-size:11px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+/* ── PROJECTS ── */
+#projects{
+    background:var(--light);
+}
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+    max-width:900px;
+    margin:auto;
+}
+
+.project-card{
+    background:white;
+    padding:28px;
+    border-radius:12px;
+    box-shadow:0 2px 12px rgba(0,0,0,.06);
+    border-top:3px solid var(--violet);
+    transition:transform .2s, box-shadow .2s;
+}
+
+.project-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 28px rgba(0,0,0,.1);
+}
+
+.project-card h3{
+    font-size:18px;
+    font-weight:700;
+    color:var(--navy);
+    margin-bottom:10px;
+}
+
+.project-card p{
+    font-size:14px;
+    color:#475569;
+    line-height:1.7;
+}
+
+.wip-tag{
+    display:inline-block;
+    margin-top:14px;
+    background:#fef3c7;
+    color:#92400e;
+    font-size:11px;
+    font-weight:600;
+    padding:3px 10px;
+    border-radius:20px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+/* ── EXTRACURRICULAR ── */
+#extras{
+    background:white;
+}
+
+.extras-list{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:16px;
+    max-width:700px;
+    margin:auto;
+}
+
+.extra-chip{
+    background:linear-gradient(135deg,var(--blue),var(--violet));
+    color:white;
+    padding:12px 24px;
+    border-radius:50px;
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:.3px;
+}
+
+/* ── CONTACT ── */
+#contact{
+    background:var(--navy);
+    color:white;
+}
+
+#contact .section-title{ color:white; }
+#contact .section-subtitle{ color:#94a3b8; }
+
+.contact-wrapper{
+    max-width:600px;
+    margin:auto;
+}
+
+.contact-wrapper input,
+.contact-wrapper textarea{
+    width:100%;
+    padding:14px 16px;
+    margin:8px 0;
+    border:1.5px solid #334155;
+    border-radius:8px;
+    background:#1e293b;
+    color:white;
+    font-family:'DM Sans',sans-serif;
+    font-size:15px;
+    transition:border-color .2s;
+}
+
+.contact-wrapper input:focus,
+.contact-wrapper textarea:focus{
+    outline:none;
+    border-color:var(--blue);
+}
+
+.contact-wrapper input::placeholder,
+.contact-wrapper textarea::placeholder{ color:#64748b; }
+
+.contact-wrapper button{
+    width:100%;
+    padding:14px;
+    background:var(--accent);
+    color:var(--navy);
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:6px;
+    transition:opacity .2s;
+}
+
+.contact-wrapper button:hover{ opacity:.88; }
+
+/* ── FOOTER ── */
+footer{
+    background:#020617;
+    color:#64748b;
+    text-align:center;
+    padding:24px 20px;
+    font-size:13px;
+}
+
+footer a{ color:#94a3b8; text-decoration:none; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown{
+    from{ opacity:0; transform:translateY(-20px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+    nav{ padding:14px 24px; }
+    nav ul{ gap:16px; }
+    section{ padding:60px 6%; }
+    .about-grid{ grid-template-columns:1fr; }
+    .edu-card{ flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">S <span>Aishwarya</span></div>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-tag">Engineering Student &amp; Developer</div>
+    <h1>Hello, I'm<br><em>S Aishwarya</em></h1>
+    <p>CSE Student at RMK Engineering College &nbsp;·&nbsp; Web Dev &amp; Cyber Security Enthusiast</p>
+    <div class="hero-links">
+        <button class="btn btn-primary" onclick="scrollToProjects()">View Projects</button>
+        <a class="btn btn-outline" href="https://linkedin.com/aishwaryarmkec" target="_blank">LinkedIn</a>
+        <a class="btn btn-outline" href="https://github.com/Aishwarya-111725102007" target="_blank">GitHub</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">A little background on who I am</p>
+    <div class="about-grid">
+        <div class="about-text">
+            <p>
+                I'm a first-year Computer Science &amp; Engineering student at
+                R.M.K. Engineering College, Kavaraipettai, passionate about
+                Full Stack Web Development and Cyber Security.
+            </p>
+            <p>
+                I enjoy building practical solutions that solve real-world problems,
+                exploring IoT and participating in clubs that broaden my perspective.
+                Outside of tech I love reading, dancing and singing.
+            </p>
+            <p>Languages known: <strong>English, Tamil</strong></p>
+        </div>
+        <div class="about-details">
+            <div class="detail-row">
+                <div class="detail-icon">📍</div>
+                <div>
+                    <div class="detail-label">Location</div>
+                    <div class="detail-value">Ambattur, Chennai – 600053</div>
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-icon">📞</div>
+                <div>
+                    <div class="detail-label">Phone</div>
+                    <div class="detail-value">8072877332</div>
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-icon">📧</div>
+                <div>
+                    <div class="detail-label">Email</div>
+                    <div class="detail-value"><a href="mailto:25cs007@rmkec.ac.in">25cs007@rmkec.ac.in</a></div>
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-icon">🎂</div>
+                <div>
+                    <div class="detail-label">Date of Birth</div>
+                    <div class="detail-value">18 January 2008</div>
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-icon">🔗</div>
+                <div>
+                    <div class="detail-label">LinkedIn</div>
+                    <div class="detail-value"><a href="https://linkedin.com/aishwaryarmkec" target="_blank">linkedin.com/aishwaryarmkec</a></div>
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-icon">💻</div>
+                <div>
+                    <div class="detail-label">GitHub</div>
+                    <div class="detail-value"><a href="https://github.com/Aishwarya-111725102007" target="_blank">Aishwarya-111725102007</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2 class="section-title">Education</h2>
+    <p class="section-subtitle">My academic journey so far</p>
+    <div class="edu-grid">
+        <div class="edu-card">
+            <div>
+                <h3>R.M.K. Engineering College, Kavaraipettai</h3>
+                <p>B.E. Computer Science &amp; Engineering &nbsp;|&nbsp; Expected Graduation: 2029</p>
+                <p style="margin-top:6px;font-size:13px;color:#94a3b8;">
+                    Courses: C++, Engineering Chemistry, Software Development Practices,
+                    Digital Principles &amp; System Design, Matrices &amp; Calculus
+                </p>
+            </div>
+            <span class="edu-badge">Pursuing</span>
+        </div>
+        <div class="edu-card">
+            <div>
+                <h3>Sethu Bhaskara Matric. Hr. Sec. School</h3>
+                <p>HSC &nbsp;|&nbsp; Year of Completion: 2025</p>
+            </div>
+            <span class="edu-badge">97.2%</span>
+        </div>
+        <div class="edu-card">
+            <div>
+                <h3>Sethu Bhaskara Matric. Hr. Sec. School</h3>
+                <p>SSLC &nbsp;|&nbsp; Year of Completion: 2023</p>
+            </div>
+            <span class="edu-badge">95.2%</span>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <p class="section-subtitle">Technologies and tools I work with</p>
+    <div class="skills-grid">
+        <div class="skill-card">
+            <div class="skill-icon">💻</div>
+            <div class="skill-name">C</div>
+            <div class="skill-level">Intermediate</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">🐍</div>
+            <div class="skill-name">Python</div>
+            <div class="skill-level">Intermediate</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">⚙️</div>
+            <div class="skill-name">C++</div>
+            <div class="skill-level">Intermediate</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">☕</div>
+            <div class="skill-name">Java</div>
+            <div class="skill-level">Beginner</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <div class="skill-name">Web Development</div>
+            <div class="skill-level">Interest</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">🛡️</div>
+            <div class="skill-name">Cyber Security</div>
+            <div class="skill-level">Interest</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">📊</div>
+            <div class="skill-name">MS Office</div>
+            <div class="skill-level">Tool</div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-subtitle">Things I've been building</p>
+    <div class="projects-grid">
+        <div class="project-card">
+            <h3>RideSync</h3>
+            <p>
+                Smart wristband companion for two-wheeler riders providing
+                safety alerts and ride assistance through IoT sensors.
+            </p>
+        </div>
+        <div class="project-card">
+            <h3>Portfolio Website</h3>
+            <p>
+                Personal portfolio website showcasing projects, skills
+                and achievements built with HTML, CSS &amp; JavaScript.
+            </p>
+        </div>
+        <div class="project-card">
+            <h3>IoT Smart System</h3>
+            <p>
+                Sensor-based automation system using Arduino for
+                smart environment monitoring and control.
+            </p>
+        </div>
+        <div class="project-card" style="border-top-color:var(--accent);">
+            <h3>More Coming Soon</h3>
+            <p>
+                Currently in my first year — actively exploring new project
+                ideas in web development and cyber security.
+            </p>
+            <span class="wip-tag">🚧 In Progress</span>
+        </div>
+    </div>
+</section>
+
+<!-- EXTRACURRICULAR -->
+<section id="extras">
+    <h2 class="section-title">Extracurricular</h2>
+    <p class="section-subtitle">Beyond academics</p>
+    <div class="extras-list">
+        <div class="extra-chip">📐 Math Club</div>
+        <div class="extra-chip">🎤 TEDx Club</div>
+        <div class="extra-chip">🌱 NSS Member</div>
+        <div class="extra-chip">📚 Reading</div>
+        <div class="extra-chip">💃 Dancing</div>
+        <div class="extra-chip">🎵 Singing</div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <p class="section-subtitle">Feel free to reach out!</p>
+    <div class="contact-wrapper">
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button onclick="sendMessage()">Send Message</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 S Aishwarya &nbsp;·&nbsp;
+        <a href="mailto:25cs007@rmkec.ac.in">25cs007@rmkec.ac.in</a> &nbsp;·&nbsp;
+        <a href="https://github.com/Aishwarya-111725102007" target="_blank">GitHub</a> &nbsp;·&nbsp;
+        <a href="https://linkedin.com/aishwaryarmkec" target="_blank">LinkedIn</a>
+    </p>
+</footer>
+
+<script>
+function scrollToProjects(){
+    document.getElementById("projects").scrollIntoView({behavior:"smooth"});
+}
+function sendMessage(){
+    alert("Message submitted successfully! I'll get back to you soon.");
+}
+</script>
+
+</body>
+</html>
